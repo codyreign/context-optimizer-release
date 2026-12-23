@@ -52,4 +52,6 @@ A separate AI planning call increased total input by 14.4% in one otherwise-corr
 
 The strict mode preserves original requests without a verified complete-request counter and validated task profile. Context Optimizer does not automatically modify current sessions, credentials, billing or host settings. Closed hosts require supported integration points; no universal interception mechanism is supplied. Manual scoped evidence retrieval has been tested in engineering workflows; automatic live conversation compression remains shadow-only.
 
-**Private release review:** public license is pending owner selection; no license grant is implied by this snapshot.
+## License
+
+Released under the [MIT License](LICENSE).
