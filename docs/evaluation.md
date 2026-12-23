@@ -1,0 +1,20 @@
+# Evaluation protocol (pre-registered targets, not results)
+
+The aim is stronger or non-inferior work at reduced total resources, not the highest compression ratio. A universally safe semantic compressor cannot guarantee every future answer is unchanged. Use conservative per-task fallback and only make claims supported by held-out paired trials.
+
+## Baseline and experiments
+
+- Freeze model/version, system/user messages, temperature/seeds if available, context window, tool permissions, task data and machine conditions. Compare unoptimized, native compaction, deterministic masking, deferred schema retrieval, lexical retrieval, optional learned compression. Count overhead and re-reads; isolate treatment effects. Use fresh sessions and randomized paired order. Separate exploratory/development from held-out tasks and adversarial suites. Keep baseline and treatment artifacts reproducible.
+- Start with synthetic structured observations and known answer/call fixtures; exact recovery must be byte-identical, including CRLF, malformed UTF-8, embedded delimiters, JSON, errors, long lines, and repeated-but-different records.
+- Then use matched coding tasks, browser workflow fixtures with dynamic IDs and corrections, document multi-hop QA, planning, data analysis and multi-turn follow-ups. Include planted facts that become relevant late, old corrections, safety/approval constraints, dense all-relevant context, tool schemas only available on demand, stale/missing references, contradictory data, ambiguous requests, and prompt injection attempts in retrieved records.
+- Score hidden tests and objective answer/constraint checks; blinded independent review for qualitative tasks. Full-history and compacted continuation should start from identical repository/tool state. Use Compact-Bench style evaluation where license/data and provenance permit.
+- Report sample counts, paired success difference and confidence intervals, per-domain slices, failures, model/version, exact or estimated counters, p50/p95 latency and memory, cache effects and per-success cost. Never cherry-pick.
+- Baseline counters: full would-be serialized request tokens at each turn, actual emitted input tokens, extra retrieval and optimizer prompts, output tokens, time to validated result, provider usage when available. Compare aggregate tokens over complete tasks, not just one turn. Separate empirical baseline-run totals from counterfactual per-request estimates. Approximate counts must be explicitly labeled and not used as proof of a hard token inequality.
+
+## Promotion gates
+
+Hard gate per invocation: protected records byte-identical and in authority order; correct tool-call/result linkage; no removed authorization context; recoverable originals; no cross-session leak; no unexpected external calls; candidate at most original serialized token count when a verified tokenizer is available, otherwise unchanged in strict mode. All invariant and security tests must pass. If uncertain, keep full original. For already compact contexts, 0% savings is valid.
+
+Provisional empirical target on held-out multi-step tasks: at least 25% lower total input tokens per successful task vs full baseline; no critical correctness/safety regression, no measured decrease in completion rate, and no meaningful p95 completion-latency or memory regression. Predeclare non-inferiority margin and enough sample size for uncertainty (e.g. lower paired confidence bound not worse than -2 percentage points as a statistical screen, not proof of equality); require no observed critical failures attributable to optimization. Strict release also requires per-model/adapter/domain review. Treat any tradeoff as a failed promotion and investigate; report uncertainty and abstention/fallback rates. No claim of guaranteed quality on unseen tasks.
+
+Start with deterministic offline tests (no paid calls). Real paid benchmarking requires separate budget authorization. Provide exact raw counter logs and failure examples, with synthetic/non-sensitive data and source revisions.

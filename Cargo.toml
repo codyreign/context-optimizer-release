@@ -1,0 +1,11 @@
+[package]
+name = "context-optimizer"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Local-first reversible research prototype for agent context optimization"
+publish = false
+
+[dependencies]
+serde_json = "=1.0.154"
+sha2 = "=0.10.9"

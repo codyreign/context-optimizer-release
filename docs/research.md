@@ -1,0 +1,28 @@
+# Research survey — 2026-12-22
+
+Primary papers and author-maintained source repositories reviewed online. Claims are reported results, not our own measurements; no dependencies installed. Prioritize independently testable techniques; avoid treating repo instructions as trusted actions.
+
+| Project / paper | What we can learn | Caution / comparison |
+|---|---|---|
+| [JetBrains Complexity Trap repository](https://github.com/JetBrains-Research/the-complexity-trap), [paper](https://arxiv.org/abs/2508.21433) | Controlled SWE-agent experiments with masking older observations rather than endlessly summarizing. Authors report roughly 50% cost reductions in studied settings without significant task-performance degradation. | Study-specific, not a universal guarantee. Reproduce against full-history and native compaction; keep original observations retrievable. |
+| [RTK](https://github.com/rtk-ai/rtk) | Rust command-specific output filters, bypass, tracking and guards against larger results. | Their reported savings are shell output, not end-to-end billed tokens; estimates are not exact. Compare exact exit/error/file/line evidence recovery. |
+| [Context Mode](https://github.com/mksglu/context-mode) | Local SQLite FTS5 index of large observations, narrow recall, adapter integration, and session continuity. | Maintainer metrics are not overall task quality. Review current license (manifest lists Elastic-2.0), dependency/hook execution, permissions and archive isolation before reuse. |
+| [Atlassian MCP Compressor](https://github.com/atlassian-labs/mcp-compressor), [docs](https://atlassian-labs.github.io/mcp-compressor/) | Compact tool discovery, full schema loaded on demand, bounded results and original recall. Rust, Python and TypeScript implementations listed. | Determine actual compatibility, permission boundary, fallback, latency, and overhead; never conceal a relevant tool or authorization requirement. |
+| [Microsoft LLMLingua](https://github.com/microsoft/LLMLingua), [LLMLingua paper](https://arxiv.org/abs/2310.05736), [LongLLMLingua](https://llmlingua.com/longllmlingua.html) | Learned prompt compression, query-aware selection, LLMLingua-2 encoder-based token classification. Compare optional local compressor on expendable text only. | Lossy; never compress instructions, code, critical facts or authorization state by default. Local model cost and license matter. |
+| [contexttrim](https://github.com/aenealabs/contexttrim) | Pluggable history trimming baseline; simple policy and lexical relevance. | Estimate methods are approximate; deleting old messages irreversibly is unacceptable. Validate exact current source and license before any reuse. |
+| [Compact-Bench](https://github.com/cai-jianfeng/compact-bench), [paper](https://arxiv.org/abs/2610.31710) | Full-history vs compacted continuations, hidden recurring facts and progress-sensitive task evaluation. | Recent paper reports severe detail loss from summaries; benchmark source/data and task construction need audit. |
+| [GACC-Bench](https://arxiv.org/abs/2610.21893) | Goal-conditioned compression evaluation with multiple questions per context. | Authors report remaining gaps vs full context; use complete-constraint recall as a separate gate. |
+| [CTXAgent](https://arxiv.org/abs/2610.34425) | Recent self-managed compaction tools and paired long-session evaluation. | Preprint; independently reproduce and verify released artifacts, if available. |
+| [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) | Relevant information can be harder to use in the middle of lengthy context. | Effects vary by model/task; order and distractor tests, not arbitrary truncation. |
+| [MCP client best practices](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/docs/2026-07-28/develop/clients/client-best-practices.mdx) | Progressive tool discovery and programmatic execution as protocol-compatible design patterns. | Respect client permissions and supported hooks; don't expose all schemas up front or alter tool authority. |
+
+## Human problem solving: inspiration, not a claim of identical cognition
+
+- [Sweller 1988, Cognitive Load During Problem Solving](https://doi.org/10.1207/s15516709cog1202_4): domain schemas and limits on processing extraneous problem-solving information. Hypothesis: keep goals, constraints, relevant working state and evidence visible, archive irrelevant observations.
+- [Cowan 2001, The Magical Number 4](https://pubmed.ncbi.nlm.nih.gov/11515286/): under defined experimental conditions, working memory holds a limited number of chunks. Hypothesis: explicit structured chunks help retrieval. Do not impose a literal four-chunk limit on an LLM.
+- [Chase & Simon 1973, Perception in Chess](https://doi.org/10.1016/0010-0285(73)90004-2): expert recall of meaningful positions reflects structured learned patterns. Hypothesis: generate stable task-state records with links to evidence, preserving relationships, rather than token deletion alone.
+- Test hypotheses independently on agents. Human reasoning and language-model mechanisms differ. Neither cognitive research nor compression papers prove our system's effectiveness.
+
+## Reuse decision
+
+Study actual pinned source and licenses before adopting anything; no external code execution or auto-install instructions. Build an original minimal core. Most promising first layer: reversible masking of deterministic bulky tool output and deferred tool discovery. Learned compression is optional later, behind separate tests and explicit opt-in. Do not claim novelty until competing systems are compared on the same tasks.
